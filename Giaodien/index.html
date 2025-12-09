@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Sân Cầu Lông</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏸 Hệ Thống Quản Lý Sân Cầu Lông</h1>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="openTab('booking')">📅 Quản lý Đặt Sân</button>
+            <button class="tab-btn" onclick="openTab('customer')">👥 Quản lý Khách Hàng</button>
+            <button class="tab-btn" onclick="openTab('report')">📊 Báo Cáo Thống Kê</button>
+        </div>
+
+        <!-- Tab Quản lý Đặt Sân -->
+        <div id="booking" class="tab-content active">
+            
+            <form id="bookingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Ngày</label>
+                        <input type="date" id="bookingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Trạng thái</label>
+                        <input  required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tìm kiếm</label>
+                        <input type="type" placeholder="Tên, SĐT khách hàng..." required>
+                    </div>
+                    
+                </div>
+
+                <div class="court-grid" id="courtGrid"></div>
+
+                <button type="submit" class="btn btn-primary" style="margin-top: 20px; width: 100%;">
+                    Đặt Sân Mới
+                </button>
+            </form>
+
+            <h3 style="margin: 30px 0 20px; color: #2d3748;">Danh Sách Đặt Sân</h3>
+            <table class="data-table" id="bookingTable">
+                <thead>
+                    <tr>
+                        <th>Mã Đặt</th>
+                        <th>Khách Hàng</th>
+                        <th>SĐT</th>
+                        <th>Sân</th>
+                        <th>Ngày</th>
+                        <th>Giờ</th>
+                        <th>Giá</th>
+                        <th>Thanh Toán</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingTableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- Tab Quản lý Khách Hàng -->
+        <div id="customer" class="tab-content">
+            <h2 style="margin-bottom: 20px; color: #2d3748;">Quản Lý Khách Hàng</h2>
+            
+            <form id="customerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tìm kiếm</label>
+                        <input type="type" placeholder="Tìm kiếm theo tên, SĐT, email..." required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Thêm Khách Hàng
+                </button>
+            </form>
+
+            <h3 style="margin: 30px 0 20px; color: #2d3748;">Danh Sách Khách Hàng</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Mã KH</th>
+                        <th>Họ Tên</th>
+                        <th>SĐT</th>
+                        <th>Email</th>
+                        <th>Điểm Tích Lũy</th>
+                        <th>Hạng</th>
+                        <th>Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody id="customerTableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- Tab Báo Cáo Thống Kê -->
+        <div id="report" class="tab-content">
+            <h2 style="margin-bottom: 20px; color: #2d3748;">Báo Cáo Thống Kê</h2>
+            
+            <div class="form-row" style="margin-bottom: 20px;">
+                <div class="form-group">
+                    <label>Từ Ngày</label>
+                    <input type="date" id="reportFromDate">
+                </div>
+                <div class="form-group">
+                    <label>Đến Ngày</label>
+                    <input type="date" id="reportToDate">
+                </div>
+                <div class="form-group" style="display: flex; align-items: flex-end;">
+                    <button class="btn btn-primary" onclick="updateReport()" style="width: 100%;">
+                        Xem Báo Cáo
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalRevenue">0 đ</h3>
+                    <p>💰 Tổng Doanh Thu</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">
+                    <h3 id="totalBookings">0</h3>
+                    <p>📅 Tổng lượt đặt</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);">
+                    <h3 id="totalCustomers">0</h3>
+                    <p>👥 Khách hàng</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);">
+                    <h3 id="avgBooking">0</h3>
+                    <p>📊 Tỉ lệ thanh toán</p>
+                </div>
+            </div>
+
+            <h3 style="margin: 30px 0 20px; color: #2d3748;">Top sân được đặt nhiểu nhất</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Sân</th>
+                        <th>Số Lượt Đặt</th>
+                        <th>Tổng Giờ</th>
+                        <th>Doanh Thu</th>
+                        <th>Tỷ Lệ Sử Dụng</th>
+                    </tr>
+                </thead>
+                <tbody id="courtReportBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Thông Báo -->
+    <div id="notification" class="notification"></div>
+<script>
+        // Chuyển tab
+        function openTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const btns = document.querySelectorAll('.tab-btn');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            btns.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+</script>
